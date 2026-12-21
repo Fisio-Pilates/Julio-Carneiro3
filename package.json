@@ -1,0 +1,16 @@
+{
+  "name": "julio-carneiro-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo Android do sistema JULIO CARNEIRO",
+  "scripts": {
+    "build:android": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
