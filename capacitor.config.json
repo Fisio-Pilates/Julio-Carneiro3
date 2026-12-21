@@ -1,0 +1,9 @@
+{
+  "appId": "com.juliocarneiro.gestao",
+  "appName": "JULIO CARNEIRO",
+  "webDir": "www",
+  "backgroundColor": "#004f49",
+  "android": {
+    "allowMixedContent": false
+  }
+}
