@@ -1,4 +1,5 @@
-const CACHE_NAME = "Julio-carneiro-app-v1";
+
+const CACHE_NAME = "julio-carneiro-app-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -24,16 +25,17 @@ self.addEventListener("activate", function (event) {
       return Promise.all(
         keys
           .filter(function (key) {
-            return key !== CACHE_NAME;
+            return key.startsWith("julio-carneiro-app-") &&
+                   key !== CACHE_NAME;
           })
           .map(function (key) {
             return caches.delete(key);
           })
       );
+    }).then(function () {
+      return self.clients.claim();
     })
   );
-
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", function (event) {
@@ -44,8 +46,31 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then(function (cachedFile) {
-      return cachedFile || fetch(event.request);
-    })
+    fetch(event.request)
+      .then(function (response) {
+        if (response && response.ok) {
+          const responseClone = response.clone();
+
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(event.request, responseClone);
+          });
+        }
+
+        return response;
+      })
+      .catch(function () {
+        return caches.match(event.request).then(function (cachedFile) {
+          if (cachedFile) return cachedFile;
+
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
+
+          return new Response("Sem conexão com a internet.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+        });
+      })
   );
 });
