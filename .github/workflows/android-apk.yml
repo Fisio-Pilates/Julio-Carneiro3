@@ -30,6 +30,14 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
 
+      - name: Gerar ícone do aplicativo Android
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p assets
+          convert icons/icon-512.png.png -resize 1024x1024 assets/icon.png
+          npx capacitor-assets generate --android
+
       - name: Sincronizar aplicativo
         run: npx cap sync android
 
